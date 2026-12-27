@@ -154,6 +154,11 @@ body.home,body.invite{display:block;height:auto;min-height:100dvh;background:rad
 #alias{min-width:0;flex:2;border:1px solid #746a99;background:#080614;color:white;padding:10px;font-size:16px}
 #join button{border-radius:0;background:#ffdf87;color:#15092d}
 #ticket #scope{margin:14px auto;font:12px Arial;color:#cdc4ff}
+#myRank{margin:18px auto 0;color:#7affff;font:900 italic clamp(22px,6vw,30px) Arial;text-shadow:0 0 14px #00ccff7a}
+#results li.mine{box-shadow:inset 3px 0 #72fffa;color:#8affff;background:#0a787955}
+#results li.mine em{font:900 11px Arial;background:#76fff9;color:#071434;padding:4px 6px;border-radius:4px}
+#results li{overflow-wrap:anywhere}
+#results li span{white-space:nowrap}
 #results{padding:0;background:#06031bb3}
 #results li{display:flex;align-items:center;border-bottom:1px solid #977dfe55;gap:14px;padding:14px;text-align:left}
 #results li span{margin-left:auto;color:#8efaff;font:bold 14px monospace}
@@ -222,7 +227,11 @@ body.invite #board{min-height:65svh}
 body.invite #ticket #stats{color:#fff3c5}
 body.invite #ticket .date{border-image:linear-gradient(90deg,transparent,#ffc648,#fff,#8e66fc,transparent) 1}
 body.invite #art .glints{inset:41% 0 17%}
-#musicSwitch{position:fixed;z-index:10;right:12px;bottom:max(14px,env(safe-area-inset-bottom));min-height:38px;font:600 12px Arial;padding:0 13px;background:#080419ed;color:#acfff6;border:1px solid #63fff780;border-radius:30px}#ticket{padding-bottom:70px}</style><body class="home">
+#musicSwitch{position:fixed;z-index:10;right:12px;bottom:max(14px,env(safe-area-inset-bottom));min-height:38px;font:600 12px Arial;padding:0 13px;background:#080419ed;color:#acfff6;border:1px solid #63fff780;border-radius:30px}#ticket{padding-bottom:70px}</style><style>
+body.home.routing>:not(#showlights,#opening24){display:none!important}
+#opening24{display:none}
+body.home.routing #opening24{display:block;position:fixed;inset:46% 0 auto;text-align:center;font:bold 15px Arial;letter-spacing:4px;color:#adffff;text-shadow:0 0 16px #04eaff}
+</style><body class="home routing"><div id="opening24" role="status">ZENITH ★ SHOW</div>
 <style>
 #brief h2,.dance24{overflow-wrap:anywhere;text-wrap:balance}
 #brief h2 span,header strong.dancer{color:#83ffff;text-shadow:0 0 15px #00d5ff85}
@@ -268,7 +277,7 @@ if(personalLink)checking()
 <div class="kicker">ZENITH SHOW &nbsp; / &nbsp; DANCE BATTLE</div>
 <h2 class="metal">TOP 10</h2>
 <div id="topscore"></div><p id="rescue"></p>
-<div id="stats"></div>
+<div id="myRank" hidden role="status"></div><div id="stats"></div>
 <form id="join"><input id="alias" maxlength="20" required placeholder="Tu nombre en la pista" aria-label="Nombre en el ranking"><button>Guardar</button></form>
 <p id="scope"></p><ol id="results"></ol>
 <button id="retry">Volver a la pista</button>
@@ -387,7 +396,7 @@ const $=id=>document.getElementById(id),names=['Izquierda','Abajo','Arriba','Der
 const guestToken=new URLSearchParams(location.search).get("invitacion")||"",guestKey="z24-v3-"+guestToken;
 let phase='intro',seq=[],round=0,index=0,points=0,deadline=0,windowMs=0,voice=true,ac,best=0,cue=-1,mark=0,showAt=0,demo=0,waitUntil=0,dist=14,blend=0,poses=[0,0,0,0]
 let saved=null,storageOK=true
-try{saved=JSON.parse(localStorage.getItem(guestKey));if(saved){best=saved.best;$('again').hidden=personalLink;$('record').textContent='Invitación desbloqueada · Última partida '+saved.last+' · Récord '+best}}catch{storageOK=false}
+try{saved=JSON.parse(localStorage.getItem(guestKey));if(saved&&!personalLink){best=saved.best;$('again').hidden=personalLink;$('record').textContent='Invitación desbloqueada · Última partida '+saved.last+' · Récord '+best}}catch{storageOK=false}
 function fx(n){
 if(!voice)return
 try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
@@ -534,11 +543,21 @@ function illuminate(t){
  if(r>2.2){lights.fillRect(X-4,Y,10,.7);lights.fillRect(X,Y-4,.7,10)}
  }
 }
-function renderRows(rows){
+function renderRows(rows,rank){
+ const ranked=Number.isInteger(rank)&&rank>0
+ $('myRank').hidden=!ranked
+ $('myRank').textContent=ranked?'Tu puesto · #'+rank:''
  $('results').replaceChildren()
  rows.slice(0,10).forEach(({name,score},i)=>{
  let li=document.createElement('li'),num=document.createElement('b'),val=document.createElement('span')
- num.textContent=String(i+1).padStart(2,'0');val.textContent=score+' pts';li.append(num,name,val);$('results').append(li)
+ num.textContent=String(i+1).padStart(2,'0');val.textContent=score+' pts';li.append(num,name)
+ if(rank===i+1){
+   li.className='mine'
+   const badge=document.createElement('em')
+   badge.textContent='TÚ'
+   li.append(badge)
+ }
+ li.append(val);$('results').append(li)
  })
  $('scope').textContent=online?'Ranking de invitados · Mejor puntaje por nombre':'Ranking en este dispositivo · Mejor puntaje por nombre'
 }
@@ -579,12 +598,20 @@ async function syncGuest(confirm=false){
  $('share').disabled=confirmed
  $('share').textContent=confirmed?'¡Asistencia confirmada!':'Confirmar asistencia'
  $('feedback').textContent=confirmed?'¡Nos vemos en la pista, '+data.nombre.split(' ')[0]+'!':'Confirma tu asistencia, '+data.nombre+'.'
- renderRows(data.top)
- if(data.mejor!==null){
- best=Math.max(best,data.mejor)
- $('stats').textContent='Tu récord · '+best+' pts'
- if(!saved){saved={last:data.mejor,best};$('again').hidden=phase!=='intro'}
- if(phase==='intro')$('record').textContent='Invitación desbloqueada · Tu récord es de '+best+' pts'
+ renderRows(data.top,data.puesto)
+ if(phase==='intro'){
+   if(Number.isInteger(data.mejor)){
+     best=data.mejor
+     const last=saved?.best===best && Number.isInteger(saved.last)?saved.last:null
+     saved={best,last}
+     result(saved,true)
+   }else{
+     best=0;saved=null;$('again').hidden=true
+     try{localStorage.removeItem(guestKey)}catch{}
+   }
+ }else if(Number.isInteger(data.mejor)){
+   best=Math.max(best,data.mejor)
+   $('stats').textContent='Tu récord · '+best+' pts'
  }
  $('scope').textContent=data.top.length?'Ranking de invitados · Mejor puntaje individual':'Sé el primero en bailar'
  }catch(err){
@@ -597,12 +624,14 @@ async function syncGuest(confirm=false){
  online=false
  $('scope').textContent='Sin conexión al ranking. Verifica el enlace e inténtalo de nuevo.'
  $('feedback').textContent=confirm?'No se pudo confirmar. Vuelve a intentarlo.':'No se pudo validar la invitación.'
- }finally{busy=false;if(online&&pending!==null&&pending!==send)syncGuest()}
+ }finally{document.body.classList.remove('routing');busy=false;if(online&&pending!==null&&pending!==send)syncGuest()}
 }
 function leaderboard(){syncGuest()}
 $('share').onclick=()=>syncGuest(true)
 setInterval(()=>{if(guestToken&&phase==='win')syncGuest()},15000)
-syncGuest()
+window.addEventListener('pageshow',event=>{
+ if(event.persisted&&phase==='intro')location.reload()
+})
 async function startGame(){
  if(phase==='loading'||phase==='watch')return
  state('loading');silence();$('action').hidden=$('guide').hidden=true;say('¡A la pista!','Preparando el reto…')
@@ -657,8 +686,11 @@ $('musicSwitch').onclick=()=>{
  $('sound').textContent=voice?'Sonido activo':'Sin sonido';inviteLabel()
 }
 
-function result(data){
-silence();document.body.className='invite';leaderboard();window.scrollTo(0,0)
+function result(data,returning=false){
+silence();document.body.className='invite';if(!returning)leaderboard();
+$('brief').hidden=$('flyer').hidden=true
+$('topscore').hidden=data.last==null
+window.scrollTo(0,0)
 $('topscore').textContent='Última partida · '+data.last+' pts'
 $('stats').textContent='Tu récord · '+data.best+' pts'+(storageOK?'':' · Solo en esta sesión')
 $('rescue').textContent=data.last===limit?'¡Dominaste la pista!':'¡Zenith Show al rescate! Gracias por cubrirme. Nos vemos en la pista.'
@@ -730,4 +762,9 @@ knee.rotation.x=flex;foot.rotation.order='XZY';foot.rotation.x=-flex-leg.rotatio
 dist=Math.max(14.2,13.1/cam.aspect)
 cam.position.set(.73*S,3.85,dist);cam.lookAt(.73*S,2.98,0);r.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
+if(personalLink)syncGuest()
+else if(saved&&Number.isInteger(saved.best)){
+ result(saved,true)
+ $('scope').textContent='Modo de prueba · Sin registro en el Top 10'
+}else document.body.classList.remove('routing')
 </script></html>
