@@ -213,15 +213,31 @@ body.invite #ticket #stats{color:#fff3c5}
 body.invite #ticket .date{border-image:linear-gradient(90deg,transparent,#ffc648,#fff,#8e66fc,transparent) 1}
 body.invite #art .glints{inset:41% 0 17%}
 #musicSwitch{position:fixed;z-index:10;right:12px;bottom:max(14px,env(safe-area-inset-bottom));min-height:38px;font:600 12px Arial;padding:0 13px;background:#080419ed;color:#acfff6;border:1px solid #63fff780;border-radius:30px}#ticket{padding-bottom:70px}</style><body class="home">
-<div id="showlights" aria-hidden="true"><div><i style="--x:5%;--c:#dd22ff;--s:3s;--d:-0.0s;--a:-59deg;--b:5deg"></i><i style="--x:19%;--c:#147bff;--s:2.4s;--d:-1.2s;--a:-3deg;--b:-53deg"></i><i style="--x:36%;--c:#fe13d6;--s:4s;--d:-2.4s;--a:-33deg;--b:40deg"></i><i style="--x:64%;--c:#663cff;--s:2.2s;--d:-3.5999999999999996s;--a:-27deg;--b:32deg"></i><i style="--x:81%;--c:#19eaff;--s:3.6s;--d:-4.8s;--a:51deg;--b:-9deg"></i><i style="--x:95%;--c:#12bbff;--s:2s;--d:-6.0s;--a:6deg;--b:56deg"></i></div></div><header><strong>ZENITH <b>SHOW</b></strong><button id="sound">Sonido activo</button></header>
+<style>
+#brief h2,.dance24{overflow-wrap:anywhere;text-wrap:balance}
+#brief h2 span,header strong.dancer{color:#83ffff;text-shadow:0 0 15px #00d5ff85}
+header strong.dancer{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
+header #sound{flex:none}
+.home #action:disabled{opacity:.68}
+</style><div id="showlights" aria-hidden="true"><div><i style="--x:5%;--c:#dd22ff;--s:3s;--d:-0.0s;--a:-59deg;--b:5deg"></i><i style="--x:19%;--c:#147bff;--s:2.4s;--d:-1.2s;--a:-3deg;--b:-53deg"></i><i style="--x:36%;--c:#fe13d6;--s:4s;--d:-2.4s;--a:-33deg;--b:40deg"></i><i style="--x:64%;--c:#663cff;--s:2.2s;--d:-3.5999999999999996s;--a:-27deg;--b:32deg"></i><i style="--x:81%;--c:#19eaff;--s:3.6s;--d:-4.8s;--a:51deg;--b:-9deg"></i><i style="--x:95%;--c:#12bbff;--s:2s;--d:-6.0s;--a:6deg;--b:56deg"></i></div></div><header><strong>ZENITH <b>SHOW</b></strong><button id="sound">Sonido activo</button></header>
 <div id="hud" class=row hidden><span id="rnd"></span><b id="steps"></b><span id="score"></span></div>
 <small id="tag">FRANCISCO BUTTERFIELD • 24 AÑOS</small>
 <section aria-live="polite"><h1 id="title">¡Te toca animar a ti!</h1><div id="msg">Sigue los pasos de Zenith Show para entrar a la fiesta de Francisco.</div></section>
 <div id="flyer"><img src="Zenith24.png" alt="Zenith 24 · Francisco Butterfield"></div><main id="stage"></main>
 <footer><div id="track"></div><div hidden id="guide">← ↓ ↑ →<div id="progress"></div></div>
 <div id="controls" hidden><div id="slots"></div><div class=row id="pads"></div><div id="timer"><div id="bar"></div></div></div>
-<div id="brief"><h2>¿Nos echas la mano?</h2><p>Nuestro animador está en apuros. ¿Te animas a tomar su lugar este 1 de enero?</p><div aria-hidden="true" id="demoArrows"><svg viewBox="0 0 40 40" style="color:#27fffb;transform:rotate(270deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#ff29ba;transform:rotate(180deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#ffbf28;transform:rotate(0deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#43afff;transform:rotate(90deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></div><p class="rule">Memoriza los pasos de Zenith y repítelos con las flechas.</p></div><button id="action">¡Yo animo la fiesta!</button><p id="record">Al primer error se abre tu invitación. Tu puntaje se guarda al jugar con tu enlace personal.</p><button id="again" hidden>Ver mi invitación</button>
-<label id="pick" for="songs">Agregar canciones</label><input type=file multiple hidden accept="audio/*" id="songs"></footer><article id="ticket" hidden><button id="musicSwitch">♫ Silenciar</button>
+<div id="brief"><h2 aria-live="polite">¿Nos echas la mano?</h2><p>Nuestro animador está en apuros. ¿Te animas a tomar su lugar este 1 de enero?</p><div aria-hidden="true" id="demoArrows"><svg viewBox="0 0 40 40" style="color:#27fffb;transform:rotate(270deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#ff29ba;transform:rotate(180deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#ffbf28;transform:rotate(0deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg viewBox="0 0 40 40" style="color:#43afff;transform:rotate(90deg)"><path d="M20 2L38 21H28V37H12V21H2Z" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></div><p class="rule">Memoriza los pasos de Zenith y repítelos con las flechas.</p></div><button id="action">¡Yo animo la fiesta!</button><p id="record">Al primer error se abre tu invitación. Tu puntaje se guarda al jugar con tu enlace personal.</p><button id="again" hidden>Ver mi invitación</button>
+<script>
+const personalLink=new URLSearchParams(location.search).has('invitacion')
+const welcome=document.querySelector('#brief h2'), story=document.querySelector('#brief p'), startButton=document.getElementById('action'), startLabel=startButton.textContent
+function checking(){
+ welcome.textContent='Preparando tu pista…'
+ startButton.disabled=true
+ startButton.textContent='Cargando invitación…'
+ document.getElementById('again').hidden=true
+}
+if(personalLink)checking()
+</script><label id="pick" for="songs">Agregar canciones</label><input type=file multiple hidden accept="audio/*" id="songs"></footer><article id="ticket" hidden><button id="musicSwitch">♫ Silenciar</button>
 <div id="art"><div class="brand24">ZENITH <em>✦</em> SHOW</div><img src="Francisco24.png" alt="Francisco Butterfield cumple 24"><div class="glints"></div><div class="friday">VIERNES 1 DE ENERO DE 2027</div><div class="dance24">¡Te espero en la pista!</div></div><button id="down">DESLIZA PARA VER MÁS <span>↓</span></button>
 <div id="venue">
 <div class="fx"><div class="rigging"></div><div class="beam"></div><div class="beam right"></div><canvas id="dust"></canvas></div>
@@ -361,7 +377,7 @@ const $=id=>document.getElementById(id),names=['Izquierda','Abajo','Arriba','Der
 const guestToken=new URLSearchParams(location.search).get("invitacion")||"",guestKey="z24-v3-"+guestToken;
 let phase='intro',seq=[],round=0,index=0,points=0,deadline=0,windowMs=0,voice=true,ac,best=0,cue=-1,mark=0,showAt=0,demo=0,waitUntil=0,dist=14,blend=0,poses=[0,0,0,0]
 let saved=null,storageOK=true
-try{saved=JSON.parse(localStorage.getItem(guestKey));if(saved){best=saved.best;$('again').hidden=false;$('record').textContent='Invitación desbloqueada · Última partida '+saved.last+' · Récord '+best}}catch{storageOK=false}
+try{saved=JSON.parse(localStorage.getItem(guestKey));if(saved){best=saved.best;$('again').hidden=personalLink;$('record').textContent='Invitación desbloqueada · Última partida '+saved.last+' · Récord '+best}}catch{storageOK=false}
 function fx(n){
 if(!voice)return
 try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
@@ -458,6 +474,12 @@ function explain(){
  $('progress').style.width=Math.min(100,t*100/(intro.duration||9))+'%'
 }
 function openParty(){
+ if(personalLink&&!fullName){syncGuest();return}
+ if(fullName){
+ const label=document.querySelector('header strong')
+ label.className='dancer'
+ label.textContent='✦ '+fullName
+ }
  stopInvite();
  if(phase==='speech'){startGame();return}
  const replay=phase==='win'
@@ -515,18 +537,34 @@ const conf=window.ZENITH_CONFIG
 $('join').hidden=true
 $('share').hidden=!guestToken
 $('feedback').textContent=guestToken?'Confirma aquí si vas a asistir.':'Vista de prueba. Abre tu enlace personal para confirmar y competir.'
+let fullName='',firstName=''
+function identify(name){
+ fullName=name.trim()
+ firstName=fullName.split(/\s+/)[0]
+ const highlight=document.createElement('span')
+ highlight.textContent=fullName
+ welcome.replaceChildren('¡Hola, ',highlight,'!')
+ story.textContent='Nuestro animador está en apuros. ¿Nos ayudas a prender la pista este 1 de enero?'
+ document.querySelector('.dance24').textContent='¡Te espero en la pista, '+fullName+'!'
+ startButton.textContent=startLabel
+ startButton.disabled=false
+ $('again').hidden=!saved
+}
 async function syncGuest(confirm=false){
- if(!guestToken){$('scope').textContent='Modo de prueba · Sin registro en el Top 10';return}
+ if(personalLink&&!fullName)checking()
+ if(!personalLink){$('scope').textContent='Modo de prueba · Sin registro en el Top 10';return}
  if(busy){if(confirm)setTimeout(()=>syncGuest(true),800);return}
  busy=true
  let send=pending
  try{
  let res=await fetch(conf.supabaseUrl+'/rest/v1/rpc/zenith24_jugar',{method:'POST',headers:{apikey:conf.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_token:guestToken,p_score:send,p_confirmar:confirm}),signal:AbortSignal.timeout(10000)})
- if(!res.ok)throw Error()
+ if(!res.ok)throw Error(res.status===400?'invalid':'network')
  let data=await res.json()
+ if(!data?.nombre?.trim())throw Error('invalid')
+ if(!fullName)identify(data.nombre)
  if(send===pending)pending=null
  online=true
- $('brief').querySelector('h2').textContent=data.nombre.split(' ')[0]+', ¿nos echas la mano?'
+
  confirmed=data.confirmada
  $('share').disabled=confirmed
  $('share').textContent=confirmed?'¡Asistencia confirmada!':'Confirmar asistencia'
@@ -536,9 +574,16 @@ async function syncGuest(confirm=false){
  best=Math.max(best,data.mejor)
  $('stats').textContent='Tu récord · '+best+' pts'
  if(!saved){saved={last:data.mejor,best};$('again').hidden=phase!=='intro'}
+ if(phase==='intro')$('record').textContent='Invitación desbloqueada · Tu récord es de '+best+' pts'
  }
  $('scope').textContent=data.top.length?'Ranking de invitados · Mejor puntaje individual':'Sé el primero en bailar'
- }catch{
+ }catch(err){
+ if(!fullName){
+ welcome.textContent=err.message==='invalid'?'Revisa tu enlace de invitación':'No pudimos abrir tu invitación'
+ story.textContent=err.message==='invalid'?'Abre el enlace completo que te mandó Francisco.':'Verifica tu conexión y vuelve a intentarlo.'
+ startButton.textContent='Reintentar'
+ startButton.disabled=false
+ }
  online=false
  $('scope').textContent='Sin conexión al ranking. Verifica el enlace e inténtalo de nuevo.'
  $('feedback').textContent=confirm?'No se pudo confirmar. Vuelve a intentarlo.':'No se pudo validar la invitación.'
@@ -618,7 +663,7 @@ try{localStorage.setItem(guestKey,JSON.stringify(saved));storageOK=true}catch{st
 state('encore');stopMusic();invitePending=pickInvite();flash(-1,0)
 document.body.className='encore'
 $('track').textContent='';$('hud').hidden=true;$('tag').hidden=$('action').hidden=false
-$('tag').textContent='ZENITH SHOW  /  FIN DEL BAILE'
+$('tag').textContent=(firstName||'ZENITH SHOW')+'  /  FIN DEL BAILE'
 say(points+' '+(points===1?'punto':'puntos'),points===limit?'¡Dominaste la pista!':'¡Zenith Show al rescate!')
 $('action').textContent='Ver invitación  →'
 let timer=setTimeout(reveal,2200)
@@ -648,7 +693,7 @@ function tempo(step){if(source)return beat*(step<3?2:step<5?1.5:step<8?1:step<12
 function tick(now){
 if(cue>=0&&now>=mark)flash(-1,0)
 if(phase==='watch'&&now>=showAt){
-if(demo===seq.length){state('input');update();clock(now);say('Tu turno','Repite el baile antes de que se vacíe la barra.');return}
+if(demo===seq.length){state('input');update();clock(now);say(firstName?'¡Tu turno, '+firstName+'!':'Tu turno','Repite el baile antes de que se vacíe la barra.');return}
 let n=seq[demo++],speed=tempo(Math.max(demo,round));flash(n,speed*.69);say(names[n], 'Observa · '+demo+' de '+seq.length);showAt=source?Math.max(showAt+speed,now+speed*.8):now+speed}
 if(phase==='input'){
 if(now>=deadline)return finish('Se acabó el tiempo. Seguía '+names[seq[index]].toLowerCase()+'.')
